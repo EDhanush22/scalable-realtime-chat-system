@@ -38,4 +38,15 @@ const createChat = async (req, res) => {
     return res.status(201).json(newChat);
 };
 
-module.exports = { createChat };
+const getChats = async (req, res) => { // If the logged-in user has no chats, MongoDB's find() method returns an empty array ([]).
+    const chats = await Chat.find({
+        participants: {
+            $in: [req.user._id]
+        }
+    });
+
+    return res.status(200).json(chats);
+
+}
+
+module.exports = { createChat, getChats };
